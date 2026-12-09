@@ -1,0 +1,9 @@
+Junte as 10 partes em 1 arquivo:
+
+WINDOWS (Prompt de Comando, dentro desta pasta):
+  copy /b Sao_Luis_completo.glb.parte00+Sao_Luis_completo.glb.parte01+Sao_Luis_completo.glb.parte02+Sao_Luis_completo.glb.parte03+Sao_Luis_completo.glb.parte04+Sao_Luis_completo.glb.parte05+Sao_Luis_completo.glb.parte06+Sao_Luis_completo.glb.parte07+Sao_Luis_completo.glb.parte08+Sao_Luis_completo.glb.parte09 Sao_Luis_completo.glb
+
+LINUX / MAC:
+  cat Sao_Luis_completo.glb.parte* > Sao_Luis_completo.glb
+
+Resultado: Sao_Luis_completo.glb (919 MB). SHA256 em SHA256.txt.

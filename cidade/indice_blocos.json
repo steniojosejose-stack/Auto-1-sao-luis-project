@@ -5,7 +5,7 @@
   "x_max": -4000,
   "y_min": 4000,
   "y_max": 6000,
-  "mb": 4.9
+  "mb": 7.0
  },
  {
   "arquivo": "SaoLuis_X-3_Y1.glb",
@@ -13,7 +13,7 @@
   "x_max": -4000,
   "y_min": 2000,
   "y_max": 4000,
-  "mb": 5.4
+  "mb": 7.8
  },
  {
   "arquivo": "SaoLuis_X-3_Y3.glb",
@@ -29,7 +29,7 @@
   "x_max": -4000,
   "y_min": 8000,
   "y_max": 10000,
-  "mb": 18.0
+  "mb": 20.3
  },
  {
   "arquivo": "SaoLuis_X-3_Y5.glb",
@@ -37,7 +37,7 @@
   "x_max": -4000,
   "y_min": 10000,
   "y_max": 12000,
-  "mb": 13.4
+  "mb": 16.1
  },
  {
   "arquivo": "SaoLuis_X-2_Y1.glb",
@@ -45,7 +45,7 @@
   "x_max": -2000,
   "y_min": 2000,
   "y_max": 4000,
-  "mb": 5.0
+  "mb": 7.1
  },
  {
   "arquivo": "SaoLuis_X-2_Y2.glb",
@@ -69,7 +69,7 @@
   "x_max": -2000,
   "y_min": 10000,
   "y_max": 12000,
-  "mb": 5.8
+  "mb": 8.1
  },
  {
   "arquivo": "SaoLuis_X-2_Y4.glb",
@@ -77,7 +77,7 @@
   "x_max": -2000,
   "y_min": 8000,
   "y_max": 10000,
-  "mb": 14.3
+  "mb": 16.4
  },
  {
   "arquivo": "SaoLuis_X-2_Y6.glb",
@@ -85,7 +85,7 @@
   "x_max": -2000,
   "y_min": 12000,
   "y_max": 14000,
-  "mb": 5.9
+  "mb": 8.0
  },
  {
   "arquivo": "SaoLuis_X-2_Y8.glb",
@@ -93,7 +93,7 @@
   "x_max": -2000,
   "y_min": 16000,
   "y_max": 18000,
-  "mb": 1.8
+  "mb": 4.0
  },
  {
   "arquivo": "SaoLuis_X-2_Y7.glb",
@@ -101,7 +101,7 @@
   "x_max": -2000,
   "y_min": 14000,
   "y_max": 16000,
-  "mb": 6.1
+  "mb": 8.4
  },
  {
   "arquivo": "SaoLuis_X-1_Y1.glb",
@@ -149,7 +149,7 @@
   "x_max": 0,
   "y_min": 12000,
   "y_max": 14000,
-  "mb": 16.2
+  "mb": 18.6
  },
  {
   "arquivo": "SaoLuis_X-1_Y8.glb",
@@ -157,7 +157,7 @@
   "x_max": 0,
   "y_min": 16000,
   "y_max": 18000,
-  "mb": 4.1
+  "mb": 6.1
  },
  {
   "arquivo": "SaoLuis_X0_Y1.glb",
@@ -168,20 +168,20 @@
   "mb": 1.3
  },
  {
+  "arquivo": "SaoLuis_X-1_Y7.glb",
+  "x_min": -2000,
+  "x_max": 0,
+  "y_min": 14000,
+  "y_max": 16000,
+  "mb": 17.3
+ },
+ {
   "arquivo": "SaoLuis_X0_Y2.glb",
   "x_min": 0,
   "x_max": 2000,
   "y_min": 4000,
   "y_max": 6000,
   "mb": 1.2
- },
- {
-  "arquivo": "SaoLuis_X-1_Y7.glb",
-  "x_min": -2000,
-  "x_max": 0,
-  "y_min": 14000,
-  "y_max": 16000,
-  "mb": 14.8
  },
  {
   "arquivo": "SaoLuis_X0_Y3.glb",
@@ -221,7 +221,7 @@
   "x_max": 2000,
   "y_min": 16000,
   "y_max": 18000,
-  "mb": 4.4
+  "mb": 6.4
  },
  {
   "arquivo": "SaoLuis_X0_Y7.glb",
@@ -285,7 +285,7 @@
   "x_max": 4000,
   "y_min": 16000,
   "y_max": 18000,
-  "mb": 5.7
+  "mb": 7.8
  },
  {
   "arquivo": "SaoLuis_X1_Y7.glb",
@@ -357,7 +357,7 @@
   "x_max": 6000,
   "y_min": 16000,
   "y_max": 18000,
-  "mb": 13.0
+  "mb": 15.0
  },
  {
   "arquivo": "SaoLuis_X3_Y1.glb",
@@ -421,7 +421,7 @@
   "x_max": 8000,
   "y_min": 16000,
   "y_max": 18000,
-  "mb": 15.2
+  "mb": 17.3
  },
  {
   "arquivo": "SaoLuis_X4_Y1.glb",
@@ -440,14 +440,6 @@
   "mb": 17.3
  },
  {
-  "arquivo": "SaoLuis_X4_Y4.glb",
-  "x_min": 8000,
-  "x_max": 10000,
-  "y_min": 8000,
-  "y_max": 10000,
-  "mb": 5.9
- },
- {
   "arquivo": "SaoLuis_X4_Y3.glb",
   "x_min": 8000,
   "x_max": 10000,
@@ -456,12 +448,20 @@
   "mb": 17.9
  },
  {
+  "arquivo": "SaoLuis_X4_Y4.glb",
+  "x_min": 8000,
+  "x_max": 10000,
+  "y_min": 8000,
+  "y_max": 10000,
+  "mb": 8.2
+ },
+ {
   "arquivo": "SaoLuis_X4_Y6.glb",
   "x_min": 8000,
   "x_max": 10000,
   "y_min": 12000,
   "y_max": 14000,
-  "mb": 5.3
+  "mb": 7.5
  },
  {
   "arquivo": "SaoLuis_X4_Y5.glb",
@@ -469,7 +469,7 @@
   "x_max": 10000,
   "y_min": 10000,
   "y_max": 12000,
-  "mb": 16.8
+  "mb": 19.0
  },
  {
   "arquivo": "SaoLuis_X4_Y8.glb",
@@ -477,7 +477,7 @@
   "x_max": 10000,
   "y_min": 16000,
   "y_max": 18000,
-  "mb": 4.8
+  "mb": 7.0
  },
  {
   "arquivo": "SaoLuis_X4_Y7.glb",
@@ -485,7 +485,7 @@
   "x_max": 10000,
   "y_min": 14000,
   "y_max": 16000,
-  "mb": 13.3
+  "mb": 15.7
  },
  {
   "arquivo": "SaoLuis_X5_Y1.glb",
@@ -501,7 +501,7 @@
   "x_max": 12000,
   "y_min": 4000,
   "y_max": 6000,
-  "mb": 20.8
+  "mb": 22.8
  },
  {
   "arquivo": "SaoLuis_X5_Y4.glb",
@@ -509,7 +509,7 @@
   "x_max": 12000,
   "y_min": 8000,
   "y_max": 10000,
-  "mb": 3.9
+  "mb": 5.9
  },
  {
   "arquivo": "SaoLuis_X5_Y3.glb",
@@ -517,7 +517,7 @@
   "x_max": 12000,
   "y_min": 6000,
   "y_max": 8000,
-  "mb": 17.4
+  "mb": 19.6
  },
  {
   "arquivo": "SaoLuis_X5_Y5.glb",
@@ -525,7 +525,7 @@
   "x_max": 12000,
   "y_min": 10000,
   "y_max": 12000,
-  "mb": 4.2
+  "mb": 6.3
  },
  {
   "arquivo": "SaoLuis_X5_Y6.glb",
@@ -533,7 +533,7 @@
   "x_max": 12000,
   "y_min": 12000,
   "y_max": 14000,
-  "mb": 4.0
+  "mb": 6.3
  },
  {
   "arquivo": "SaoLuis_X5_Y7.glb",
@@ -541,7 +541,7 @@
   "x_max": 12000,
   "y_min": 14000,
   "y_max": 16000,
-  "mb": 1.2
+  "mb": 3.3
  },
  {
   "arquivo": "SaoLuis_X6_Y2.glb",
@@ -549,15 +549,7 @@
   "x_max": 14000,
   "y_min": 4000,
   "y_max": 6000,
-  "mb": 5.8
- },
- {
-  "arquivo": "SaoLuis_X6_Y3.glb",
-  "x_min": 12000,
-  "x_max": 14000,
-  "y_min": 6000,
-  "y_max": 8000,
-  "mb": 4.0
+  "mb": 8.1
  },
  {
   "arquivo": "SaoLuis_X6_Y1.glb",
@@ -566,5 +558,13 @@
   "y_min": 2000,
   "y_max": 4000,
   "mb": 13.3
+ },
+ {
+  "arquivo": "SaoLuis_X6_Y3.glb",
+  "x_min": 12000,
+  "x_max": 14000,
+  "y_min": 6000,
+  "y_max": 8000,
+  "mb": 6.3
  }
 ]

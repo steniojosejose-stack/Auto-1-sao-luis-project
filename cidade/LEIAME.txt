@@ -1,0 +1,6 @@
+Sao Luis (MA) em 3D - escala 1:1, em blocos de 2 km x 2 km (formato GLB)
+Fonte: dados do OpenStreetMap (arquivo enviado pelo usuario). Area: bairros do norte da ilha (Centro Historico, Anil, Calhau, Ponta d'Areia, Cohama, Renascenca, Sao Francisco etc).
+Todos os blocos usam as mesmas coordenadas (metros, origem em lat -2.6355 / lon -44.2855; glTF: X leste, Y cima, -Z norte).
+Nome do arquivo: SaoLuis_X{tx}_Y{ty}.glb  ->  x_min = tx*2000, y_min = ty*2000 (veja indice_blocos.json).
+Carregue os blocos juntos; eles se encaixam sem emendas. Cada bloco: terreno, mar, ruas/calcadas/faixas (textura), pontes 3D, predios mapeados e casas preenchidas nos bairros.
+Sem arvores. Relevo aproximado (nao ha dados de altitude).

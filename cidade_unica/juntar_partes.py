@@ -12,4 +12,4 @@ for p in partes:
 if ruins: sys.exit('Baixe de novo: ' + ', '.join(ruins))
 with open('Sao_Luis_completo.glb','wb') as o:
     for p in partes: o.write(open(p,'rb').read())
-print('Pronto: Sao_Luis_completo.glb (919 MB)')
+print('Pronto: Sao_Luis_completo.glb (882 MB)')

@@ -1,0 +1,11 @@
+Model Information:
+* title:	1991_mazda_787b
+* source:	https://sketchfab.com/3d-models/1991-mazda-787b-d5a7a11ad56646e689e6de8600908eca
+* author:	b4_cobra (https://sketchfab.com/B4_Cobra)
+
+Model License:
+* license type:	CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+* requirements:	Author must be credited. Commercial use is allowed.
+
+If you use this 3D model in your project be sure to copy paste this credit wherever you share it:
+This work is based on "1991_mazda_787b" (https://sketchfab.com/3d-models/1991-mazda-787b-d5a7a11ad56646e689e6de8600908eca) by b4_cobra (https://sketchfab.com/B4_Cobra) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)

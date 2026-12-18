@@ -1,0 +1,11 @@
+Model Information:
+* title:	1999 Toyota TS020 (GT-One)
+* source:	https://sketchfab.com/3d-models/1999-toyota-ts020-gt-one-00039a68100445cd9912dd7be023e780
+* author:	Dave Bored SketchFab (https://sketchfab.com/Tyler_Dave)
+
+Model License:
+* license type:	CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+* requirements:	Author must be credited. Commercial use is allowed.
+
+If you use this 3D model in your project be sure to copy paste this credit wherever you share it:
+This work is based on "1999 Toyota TS020 (GT-One)" (https://sketchfab.com/3d-models/1999-toyota-ts020-gt-one-00039a68100445cd9912dd7be023e780) by Dave Bored SketchFab (https://sketchfab.com/Tyler_Dave) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)

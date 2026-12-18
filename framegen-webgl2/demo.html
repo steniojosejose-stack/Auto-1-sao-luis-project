@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Frame Generation WebGL 2.0</title>
+<style>
+  :root { --bg:#0e1116; --panel:#171b22; --fg:#e6e9ef; --mut:#8b93a3; --acc:#ff5a36; --line:#2a303b; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:14px/1.45 system-ui,Segoe UI,Roboto,sans-serif; }
+  .wrap { max-width:1100px; margin:0 auto; padding:16px; }
+  h1 { font-size:18px; margin:0 0 4px; }
+  p.sub { margin:0 0 14px; color:var(--mut); }
+  .stage { position:relative; background:#000; border:1px solid var(--line); border-radius:8px; overflow:hidden; aspect-ratio:16/9; }
+  canvas#out { width:100%; height:100%; display:block; }
+  .tag { position:absolute; top:8px; padding:3px 8px; border-radius:4px; background:rgba(0,0,0,.65); font-size:12px; pointer-events:none; }
+  #tagL { left:8px; } #tagR { right:8px; color:var(--acc); }
+  #divider { position:absolute; top:0; bottom:0; width:2px; background:#fff; left:50%; pointer-events:none; }
+  .panel { background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:12px; margin-top:12px; display:grid; gap:12px; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); }
+  label { display:flex; flex-direction:column; gap:4px; color:var(--mut); font-size:12px; }
+  select, input[type=range], button, input[type=file] { font:inherit; color:var(--fg); }
+  select, button { background:#222833; border:1px solid var(--line); border-radius:6px; padding:6px 8px; }
+  button { cursor:pointer; } button:hover { border-color:var(--acc); }
+  .stats { display:flex; flex-wrap:wrap; gap:18px; margin-top:12px; color:var(--mut); font-variant-numeric:tabular-nums; }
+  .stats b { color:var(--fg); }
+  .err { color:#ff8c7a; margin-top:12px; }
+  @media (max-width:560px){ .wrap{padding:16px;} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Frame Generation em WebGL 2.0</h1>
+  <p class="sub">A cena é desenhada em baixa taxa e a biblioteca gera os quadros do meio na GPU. Esquerda: sem FG. Direita: com FG.</p>
+
+  <div class="stage" id="stage">
+    <canvas id="out" width="1280" height="720"></canvas>
+    <div id="divider"></div>
+    <div class="tag" id="tagL">Sem FG</div>
+    <div class="tag" id="tagR">Com FG</div>
+  </div>
+  <div class="err" id="err" hidden></div>
+
+  <div class="panel">
+    <label>Fonte
+      <select id="source"><option value="scene">Cena sintética</option><option value="video">Arquivo de vídeo…</option></select>
+    </label>
+    <label>Taxa real da fonte
+      <select id="srcfps"><option>12</option><option>15</option><option selected>20</option><option>24</option><option>30</option></select>
+    </label>
+    <label>Multiplicador
+      <select id="mult"><option value="2" selected>2x</option><option value="3">3x</option><option value="4">4x</option></select>
+    </label>
+    <label>Visualização
+      <select id="debug"><option value="0">Normal</option><option value="1">Fluxo óptico</option><option value="2">Mapa de erro</option></select>
+    </label>
+    <label>Divisor (comparação)
+      <input type="range" id="split" min="0" max="100" value="50">
+    </label>
+    <label>Escala do fluxo
+      <select id="fscale"><option value="0.25">0.25 (rápido)</option><option value="0.5" selected>0.5 (padrão)</option><option value="1">1.0 (qualidade)</option></select>
+    </label>
+    <label>Vídeo
+      <input type="file" id="file" accept="video/*" disabled>
+    </label>
+  </div>
+
+  <div class="stats">
+    <span>Fonte: <b id="sFps">0</b> fps</span>
+    <span>Tela: <b id="dFps">0</b> fps</span>
+    <span>pushFrame (CPU): <b id="sMs">0</b> ms</span>
+    <span>Quadros únicos/s: <b id="sEff">0</b></span>
+  </div>
+</div>
+
+<script src="framegen-webgl2.js"></script>
+<script>
+(function () {
+  var W = 960, H = 540;
+  var $ = function (id) { return document.getElementById(id); };
+  var out = $('out');
+  var gl = out.getContext('webgl2', { antialias: false, alpha: false, powerPreference: 'high-performance' });
+  var errBox = $('err');
+  if (!gl || !FrameGenGL.supported(gl)) {
+    errBox.hidden = false;
+    errBox.textContent = 'Este navegador não tem WebGL 2.0 com EXT_color_buffer_float.';
+    return;
+  }
+
+  // ---- fonte ----
+  var src = document.createElement('canvas'); src.width = W; src.height = H;
+  var sctx = src.getContext('2d', { alpha: false });
+  var video = document.createElement('video'); video.muted = true; video.loop = true; video.playsInline = true;
+
+  function rng(s) { return function () { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; }; }
+  var bg = document.createElement('canvas'); bg.width = W * 2; bg.height = H * 2;
+  (function () {
+    var c = bg.getContext('2d'), r = rng(11);
+    c.fillStyle = '#1c2a3d'; c.fillRect(0, 0, bg.width, bg.height);
+    for (var i = 0; i < 1600; i++) {
+      c.fillStyle = 'hsl(' + (r() * 360) + ',55%,' + (22 + r() * 45) + '%)';
+      c.fillRect(r() * bg.width, r() * bg.height, 6 + r() * 50, 6 + r() * 50);
+    }
+    c.fillStyle = 'rgba(255,255,255,.8)';
+    for (i = 0; i < 400; i++) { c.beginPath(); c.arc(r() * bg.width, r() * bg.height, 2 + r() * 6, 0, 7); c.fill(); }
+  })();
+
+  function drawScene(sec) {
+    var ox = (sec * 260) % (W * 2), oy = Math.sin(sec * 0.7) * 90;
+    sctx.drawImage(bg, -ox, -oy - 150);
+    sctx.drawImage(bg, -ox + W * 2, -oy - 150);
+    var cx = W / 2 + Math.cos(sec * 1.6) * 300, cy = H / 2 + Math.sin(sec * 2.1) * 140;
+    sctx.fillStyle = '#ff4a2b'; sctx.beginPath(); sctx.arc(cx, cy, 46, 0, 7); sctx.fill();
+    sctx.fillStyle = '#fff'; sctx.fillRect(((sec * 420) % (W + 200)) - 100, 80, 90, 56);
+    sctx.save(); sctx.translate(W - 220, H - 130); sctx.rotate(sec * 2.5);
+    sctx.fillStyle = '#ffd23f'; sctx.fillRect(-60, -14, 120, 28); sctx.restore();
+    sctx.fillStyle = '#fff'; sctx.font = 'bold 28px system-ui,sans-serif';
+    sctx.fillText('HUD 000' + Math.floor(sec * 10), 20, H - 24);
+  }
+
+  var mode = 'scene';
+  $('source').onchange = function () {
+    mode = this.value; $('file').disabled = mode !== 'video';
+    if (mode === 'video') $('file').click(); else video.pause();
+  };
+  $('file').onchange = function () {
+    var f = this.files[0]; if (!f) return;
+    video.src = URL.createObjectURL(f); video.play();
+  };
+
+  // ---- frame generation ----
+  var fg = null;
+  function makeFG() {
+    if (fg) fg.destroy();
+    fg = new FrameGenGL(gl, { width: W, height: H, flowScale: parseFloat($('fscale').value) });
+    fg.setDebug(parseInt($('debug').value, 10));
+  }
+  makeFG();
+  $('fscale').onchange = makeFG;
+  $('debug').onchange = function () { fg.setDebug(parseInt(this.value, 10)); };
+
+  var timer = null, tick = 0, cnt = { src: 0, disp: 0 }, lastCnt = performance.now();
+  var tCur = performance.now(), period = 1000 / 20, mult = 2, msAcc = 0, msN = 0, t0 = performance.now();
+
+  function realFrame() {
+    var now = performance.now();
+    if (mode === 'video' && video.readyState >= 2) sctx.drawImage(video, 0, 0, W, H);
+    else drawScene((now - t0) / 1000);
+    var a = performance.now();
+    fg.pushFrame(src);
+    msAcc += performance.now() - a; msN++;
+    // intervalo medido de verdade, usado para posicionar t
+    period = Math.max(8, now - tCur) * 0.5 + period * 0.5;
+    tCur = now; cnt.src++;
+  }
+  function restartTimer() {
+    if (timer) clearInterval(timer);
+    var fps = parseInt($('srcfps').value, 10);
+    period = 1000 / fps;
+    timer = setInterval(realFrame, period);
+  }
+  $('srcfps').onchange = restartTimer;
+  $('mult').onchange = function () { mult = parseInt(this.value, 10); };
+  restartTimer();
+
+  var split = 0.5;
+  $('split').oninput = function () { split = this.value / 100; $('divider').style.left = this.value + '%'; };
+
+  function frame() {
+    var now = performance.now();
+    var s = Math.min(0.999, (now - tCur) / period);
+    // quantiza t em passos 1/mult para o ritmo ficar uniforme
+    var t = Math.floor(s * mult) / mult;
+    var vw = out.width, vh = out.height, sx = Math.round(vw * split);
+    if (fg.count >= 2) {
+      // direita: com FG
+      fg.interpolate(t, { viewport: [0, 0, vw, vh], scissor: [sx, 0, vw - sx, vh] });
+      // esquerda: so o frame real mais recente (sem FG)
+      fg.drawFrame('cur', { viewport: [0, 0, vw, vh], scissor: [0, 0, sx, vh] });
+    } else {
+      fg.drawFrame('cur');
+    }
+    cnt.disp++;
+    if (now - lastCnt >= 1000) {
+      var k = 1000 / (now - lastCnt);
+      $('sFps').textContent = (cnt.src * k).toFixed(0);
+      $('dFps').textContent = (cnt.disp * k).toFixed(0);
+      $('sEff').textContent = (cnt.src * k * mult).toFixed(0);
+      $('sMs').textContent = msN ? (msAcc / msN).toFixed(2) : '0';
+      cnt.src = cnt.disp = 0; msAcc = msN = 0; lastCnt = now;
+    }
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

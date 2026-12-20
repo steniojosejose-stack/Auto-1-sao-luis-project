@@ -12,4 +12,4 @@ for p in partes:
 if ruins: sys.exit('Baixe de novo: ' + ', '.join(ruins))
 with open('Pista_Willow_Springs.glb','wb') as o:
     for p in partes: o.write(open(p,'rb').read())
-print('Pronto: Pista_Willow_Springs.glb (896 MB)')
+print('Pronto: Pista_Willow_Springs.glb (904 MB)')

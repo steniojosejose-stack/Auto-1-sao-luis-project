@@ -7,4 +7,4 @@ LINUX / MAC:
   cat Pista_Willow_Springs.glb.parte* > Pista_Willow_Springs.glb
 
 Ou rode: python juntar_partes.py (confere cada parte antes de juntar).
-Resultado: Pista_Willow_Springs.glb (896 MB). SHA256 em SHA256.txt.
+Resultado: Pista_Willow_Springs.glb (904 MB). SHA256 em SHA256.txt.

@@ -1,0 +1,21 @@
+MAPA ILHA 39 km - versao 1 (um unico GLB, dividido em partes por causa do limite do GitHub)
+
+COMO USAR
+1) Baixe todas as partes (mapa_ilha_39km.glb.parte01 ... parte11) na mesma pasta.
+2) Windows: de dois cliques em juntar_mapa.bat  (ou: python juntar_mapa.py)
+3) Abra mapa_ilha_39km.glb (Blender 4.x, three.js, Babylon.js, etc.). Tamanho final: ~974 MB.
+
+CONTEUDO
+- Ilha de 39 x 39 km cercada de mar (nivel do mar em y = 0). Origem no centro do mapa; +x leste, +z sul, +y cima.
+- Oeste: floresta com lama/terra molhada (texturas Poly Haven CC0 via GitHub), 4 lagos, 2 cachoeiras com poco, trilha de 25 km da praia ate as dunas.
+- Leste: deserto de dunas brancas com lagoas entre as dunas (estilo Lencois Maranhenses).
+- Vegetacao: arvore do usuario (4 niveis de detalhe: 19,9k / 12,2k / 4,4k / 2k triangulos) + raizes expostas + sub-bosque (Quaternius CC0).
+- ~120 mil arvores, ~66 mil conjuntos de raizes, ~290 mil plantas.
+
+IMPORTANTE
+- A vegetacao usa a extensao glTF EXT_mesh_gpu_instancing (three.js, Babylon, Blender 3.6+ leem).
+- Tudo esta organizado em 36 blocos de 6,5 km: nos "terreno_i_j", "agua_i_j" e "inst_..._i_j" (i,j = 0..5).
+  Para desempenho, carregue/mostre apenas os blocos proximos da camera.
+- Floresta e mais densa perto da trilha e dos lagos. Primeira versao.
+
+CREDITOS: Quaternius (CC0), Poly Haven (CC0), "realistic dirt 3d model" by adimantra123 (CC-BY-4.0), arvore do usuario.
